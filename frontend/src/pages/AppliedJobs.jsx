@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../config";
 
 function AppliedJobs() {
   const [applications, setApplications] = useState([]);
@@ -11,7 +12,7 @@ function AppliedJobs() {
       try {
         setLoading(true);
         const res = await axios.get(
-          "http://localhost:5000/api/applications"
+          `${API_URL}/api/applications`
         );
         setApplications(res.data);
         setError("");

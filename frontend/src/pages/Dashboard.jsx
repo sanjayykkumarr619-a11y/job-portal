@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../config";
 
 function Dashboard() {
   const [form, setForm] = useState({
@@ -36,7 +37,7 @@ function Dashboard() {
       setLoading(true);
 
       const res = await axios.post(
-        "http://localhost:5000/api/jobs",
+        `${API_URL}/api/jobs`,
         form
       );
 

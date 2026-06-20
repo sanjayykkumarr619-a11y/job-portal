@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import axios from "axios";
 import { motion } from "framer-motion";
+import API_URL from "../config";
 
 function Home() {
   const user = JSON.parse(localStorage.getItem("user"));
@@ -16,7 +17,7 @@ function Home() {
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/jobs");
+        const res = await axios.get(`${API_URL}/api/jobs`);
         setJobs(res.data);
       } catch (error) {
         console.log(error);
@@ -28,7 +29,7 @@ function Home() {
 
   const applyJob = async (job) => {
     try {
-      const response = await axios.post("http://localhost:5000/api/applications", {
+      const response = await axios.post(`${API_URL}/api/applications`, {
         userEmail: user?.email || "",
         jobId: job._id,
         jobTitle: job.title,

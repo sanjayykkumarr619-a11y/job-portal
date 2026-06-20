@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../config";
 
 function ApplicantDetail() {
   const { id } = useParams();
@@ -12,7 +13,7 @@ function ApplicantDetail() {
     const fetchApplication = async () => {
       try {
         setLoading(true);
-        const res = await axios.get(`http://localhost:5000/api/applications/${id}`);
+        const res = await axios.get(`${API_URL}/api/applications/${id}`);
         setApplication(res.data);
       } catch (err) {
         console.error(err);
