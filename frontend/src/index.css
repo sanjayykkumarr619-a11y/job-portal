@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-body {
-  background-color: #0f172a;
-  color: white;
-  font-family: Inter, sans-serif;
+  body {
+    background-color: #0f172a;
+    color: white;
+    font-family: Inter, sans-serif;
+  }
 }
